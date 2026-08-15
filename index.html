@@ -1,11 +1,125 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Notes</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    
+
+  <!-- ============ APPLICATION HEADER ============ -->
+  <header class="app-header">
+    <div class="app-header__inner">
+
+      <div class="app-header__brand">
+        <span class="app-header__logo" aria-hidden="true">M↓</span>
+        <h1 class="app-title">Markdown Notes</h1>
+      </div>
+
+      <div class="app-header__actions">
+        <label for="search-notes" class="visually-hidden">Search notes</label>
+        <div class="search-field">
+          <span class="search-field__icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="search-notes"
+            class="search-field__input"
+            placeholder="Search notes"
+          />
+        </div>
+
+        <label for="markdown-upload" class="btn btn--secondary">
+          Upload Markdown
+          <input type="file" id="markdown-upload" name="markdown-upload" accept=".md,.markdown" hidden />
+        </label>
+
+        <button type="button" id="new-note-btn" class="btn btn--primary">
+          New Note
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="page">
+
+    <div class="page__heading">
+      <h2 class="page__title">Your Notes</h2>
+      <p class="page__count" id="notes-count">3 notes</p>
+    </div>
+
+    <!-- Notes grid -->
+    <section class="notes-grid" id="notes-grid" aria-label="Notes">
+
+      <article class="note-card" data-note-id="1">
+        <div class="note-card__top">
+          <h3 class="note-card__title">Welcome to Markdown Notes</h3>
+          <p class="note-card__preview">
+            This is a short preview of the note's markdown content. It gives
+            you enough context to recognize the note at a glance without
+            opening it.
+          </p>
+        </div>
+        <div class="note-card__bottom">
+          <span class="note-card__date">Aug 12, 2026</span>
+          <div class="note-card__actions">
+            <button type="button" class="text-btn" title="Edit note" aria-label="Edit note">Edit</button>
+            <span class="note-card__divider" aria-hidden="true">·</span>
+            <button type="button" class="text-btn text-btn--danger" title="Delete note" aria-label="Delete note">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="note-card" data-note-id="2">
+        <div class="note-card__top">
+          <h3 class="note-card__title">Project Ideas</h3>
+          <p class="note-card__preview">
+            Build a markdown note app, add tags and full-text search, and
+            eventually support a dark mode theme for late-night writing.
+          </p>
+        </div>
+        <div class="note-card__bottom">
+          <span class="note-card__date">Aug 10, 2026</span>
+          <div class="note-card__actions">
+            <button type="button" class="text-btn" title="Edit note" aria-label="Edit note">Edit</button>
+            <span class="note-card__divider" aria-hidden="true">·</span>
+            <button type="button" class="text-btn text-btn--danger" title="Delete note" aria-label="Delete note">Delete</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="note-card" data-note-id="3">
+        <div class="note-card__top">
+          <h3 class="note-card__title">Meeting Notes</h3>
+          <p class="note-card__preview">
+            Discussed the roadmap for Q3, assigned action items to the team,
+            and agreed on the date for the next check-in.
+          </p>
+        </div>
+        <div class="note-card__bottom">
+          <span class="note-card__date">Aug 05, 2026</span>
+          <div class="note-card__actions">
+            <button type="button" class="text-btn" title="Edit note" aria-label="Edit note">Edit</button>
+            <span class="note-card__divider" aria-hidden="true">·</span>
+            <button type="button" class="text-btn text-btn--danger" title="Delete note" aria-label="Delete note">Delete</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Empty state placeholder (toggle with JS when there are no notes) -->
+    <section class="empty-state" id="empty-state" hidden>
+      <p class="empty-state__title">No notes yet</p>
+      <p class="empty-state__body">Create your first note or upload a Markdown file.</p>
+      <button type="button" class="btn btn--primary" id="empty-state-new-note-btn">
+        New Note
+      </button>
+    </section>
+
+  </main>
+
 </body>
 </html>

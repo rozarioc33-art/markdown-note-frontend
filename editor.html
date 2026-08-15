@@ -1,11 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Note | Markdown Notes</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-    
+<body class="editor-body">
+
+  <!-- ============ COMPACT EDITOR HEADER ============ -->
+  <header class="editor-header">
+    <div class="editor-header__inner">
+
+      <div class="editor-header__left">
+        <button type="button" id="back-btn" class="text-btn text-btn--back">
+          <span aria-hidden="true">←</span> Back to Notes
+        </button>
+      </div>
+
+      <div class="editor-header__center">
+        <label for="note-title" class="visually-hidden">Note title</label>
+        <input
+          type="text"
+          id="note-title"
+          name="note-title"
+          class="note-title-input"
+          placeholder="Untitled note"
+        />
+      </div>
+
+      <div class="editor-header__right">
+        <span class="save-status" id="save-status">
+          <span class="save-status__dot" aria-hidden="true"></span>
+          Saved
+        </span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============ MAIN: two-panel editor / preview ============ -->
+  <main class="editor-main">
+
+    <section class="editor-panels">
+
+      <!-- Markdown editor panel -->
+      <div class="editor-panel" id="editor-panel">
+        <div class="panel-header">
+          <span class="panel-header__label">Markdown</span>
+        </div>
+        <label for="markdown-editor" class="visually-hidden">Markdown editor</label>
+        <textarea
+          id="markdown-editor"
+          name="markdown-editor"
+          class="markdown-textarea"
+          placeholder="Start writing your note in Markdown..."
+          spellcheck="false"
+        ></textarea>
+      </div>
+
+      <!-- HTML preview panel -->
+      <div class="preview-panel" id="preview-panel">
+        <div class="panel-header">
+          <span class="panel-header__label">Preview</span>
+        </div>
+        <div class="preview-content" id="preview-content">
+          <p class="preview-empty">Your rendered Markdown will appear here.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ============ BOTTOM ACTION TOOLBAR ============ -->
+  <footer class="action-bar">
+    <div class="action-bar__inner">
+
+      <div class="action-bar__left">
+        <label for="editor-markdown-upload" class="btn btn--secondary btn--small">
+          Upload Markdown
+          <input type="file" id="editor-markdown-upload" name="editor-markdown-upload" accept=".md,.markdown" hidden />
+        </label>
+        <button type="button" id="grammar-check-btn" class="btn btn--secondary btn--small">
+          Check Grammar
+        </button>
+      </div>
+
+      <div class="action-bar__right">
+        <div class="view-toggle" role="tablist" aria-label="Editor view toggle">
+          <button
+            type="button"
+            class="toggle-btn toggle-btn--active"
+            id="toggle-edit-btn"
+            role="tab"
+            aria-selected="true"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            class="toggle-btn"
+            id="toggle-preview-btn"
+            role="tab"
+            aria-selected="false"
+          >
+            Preview
+          </button>
+        </div>
+
+        <button type="button" id="save-note-btn" class="btn btn--primary btn--small">
+          Save Note
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
 </body>
 </html>
